@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Data
+
+The datasets in this package (`data/` and `data-raw/`) are derived from
+Wikipedia articles about The Block, written by Wikipedia contributors. They are
+licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+licence (CC BY-SA 4.0): <https://creativecommons.org/licenses/by-sa/4.0/>.
+
+If you share the data, or data derived from it, credit Wikipedia as the source
+and share it under the same licence. The MIT licence above applies to the code.

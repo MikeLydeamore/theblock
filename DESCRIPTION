@@ -6,7 +6,8 @@ Authors@R:
            comment = c(ORCID = "0000-0001-6515-827X"))
 Description: Weekly room scores, by team and judge, and auction results for
     Seasons 5 to 22 of the Australian reality TV series The Block. Data are
-    sourced from Wikipedia.
+    sourced from Wikipedia and are licensed under CC BY-SA 4.0; the package
+    code is MIT licensed.
 License: MIT + file LICENSE
 URL: http://www.michaellydeamore.com/theblock/,
     https://github.com/MikeLydeamore/theblock

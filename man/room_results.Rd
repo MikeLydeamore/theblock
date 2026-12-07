@@ -32,7 +32,9 @@ rooms a judge didn't score, are not included.
 }
 }
 \source{
-\url{https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)}
+Wikipedia contributors, The Block season articles, e.g.
+\url{https://en.wikipedia.org/wiki/The_Block_season_22}. Licensed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
 }
 \usage{
 room_results

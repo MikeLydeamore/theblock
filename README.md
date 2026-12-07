@@ -84,6 +84,21 @@ head(room_winners())
 #> 6      5     6 Rooftop Terrace & Utility Room outdoor       brad_la…  22.5 FALSE
 ```
 
+## Data source and licence
+
+The data are compiled from the Wikipedia articles for each season of The
+Block (e.g. [Season
+22](https://en.wikipedia.org/wiki/The_Block_season_22)), written by
+Wikipedia contributors. As they are derived from Wikipedia, the datasets
+are licensed under [CC BY-SA
+4.0](https://creativecommons.org/licenses/by-sa/4.0/): if you share them
+or data derived from them, credit Wikipedia and share under the same
+licence. The package code is MIT licensed. See `LICENSE.md`.
+
+Wikipedia can be edited by anyone, so the data may contain errors. If
+you spot one, please [open an
+issue](https://github.com/MikeLydeamore/theblock/issues).
+
 ## Updating the data
 
 The raw data for each season live in `data-raw/` as CSVs. To add a new

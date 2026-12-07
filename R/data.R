@@ -20,7 +20,9 @@
 #'  \item{season}{Show season}
 #'  \item{bought_by}{Some notable buyers have their names included. Most are `NA`}
 #' }
-#' @source <https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)>
+#' @source Wikipedia contributors, The Block season articles, e.g.
+#'   <https://en.wikipedia.org/wiki/The_Block_season_22>. Licensed under
+#'   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 "auction_results"
 
 #' Room Results from The Block
@@ -51,7 +53,9 @@
 #'
 #' Rows only exist where a score was given: weeks a team wasn't competing, or
 #' rooms a judge didn't score, are not included.
-#' @source <https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)>
+#' @source Wikipedia contributors, The Block season articles, e.g.
+#'   <https://en.wikipedia.org/wiki/The_Block_season_22>. Licensed under
+#'   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 "room_results"
 
 #' Teams on The Block
@@ -77,5 +81,7 @@
 #'   competed in Season 5 with different partners, so are not counted as a
 #'   returning team.}
 #' }
-#' @source <https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)>
+#' @source Wikipedia contributors, The Block season articles, e.g.
+#'   <https://en.wikipedia.org/wiki/The_Block_season_22>. Licensed under
+#'   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 "teams"
