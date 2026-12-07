@@ -1,23 +1,31 @@
 Package: theblock
 Title: The Block TV Data
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person("Michael", "Lydeamore", , "michael.lydeamore@monash.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-6515-827X"))
-Description: Weekly room wins, by team and judge, and auction results for Seasons 5 to 19 of the Australian Reality TV Series The Block.
+Description: Weekly room scores, by team and judge, and auction results for
+    Seasons 5 to 22 of the Australian reality TV series The Block. Data are
+    sourced from Wikipedia.
 License: MIT + file LICENSE
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+URL: http://www.michaellydeamore.com/theblock/,
+    https://github.com/MikeLydeamore/theblock
+BugReports: https://github.com/MikeLydeamore/theblock/issues
 Depends: 
-    R (>= 2.10)
-LazyData: true
-Suggests: 
-    ggbeeswarm,
-    knitr,
-    rmarkdown,
-    tidyr
-VignetteBuilder: knitr
-URL: http://www.michaellydeamore.com/theblock/
+    R (>= 3.5)
 Imports: 
     tibble
+Suggests: 
+    dplyr,
+    ggbeeswarm,
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    tidyr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0

@@ -54,7 +54,7 @@ auction_results |>
 
 In this plot, we are looking for a top-left to bottom-right trend. This would indicate that teams with a lot of room wins (high on the y-axis) make the most money (left on the x-axis). There certainly is a cluster of points in the top-right, but the overall trend is hard to spot.
 
-We can do a formal statistical test of the rank against profit as follows:
+We can do a formal statistical test of the relationship between auction rank and room wins as follows:
 
 ```{r}
 result <- auction_results |>
@@ -62,9 +62,10 @@ result <- auction_results |>
   full_join(room_wins, by = c("season"="season", "couple"="winning_team")) |>
   replace_na(list(n = 0))
 
-cor.test(result$rank, result$n)
+test <- cor.test(result$rank, result$n)
+test
 ```
 
-Note that because we are testing ranks, this function is actually equivalent to `cor.test(method="spearman")`. The  p-value indicates that it is *not likely* that room wins is correlated with auction rank. There is a negative correlation, indicating that less wins is associated with less profit overall.
+The correlation is `r round(test$estimate, 2)`, with a p-value of `r signif(test$p.value, 2)`. The negative correlation means teams with more room wins tend to finish higher (a lower rank number) at auction, although the relationship is weak. This finding has changed as seasons have been added: with only Seasons 5 to 19 the correlation was not statistically significant, but with Seasons 5 to 22 it is (at the 5% level).
 
-There is `r result |> filter(rank == 1, n == 1) |> nrow()` results where a team with only one room win ended up winning the auction. There is also `r result |> filter(rank == 5, n == 5) |> nrow()` team who won five rooms (out of 12), but famously came last in the auction on their season. Interestingly, Ronnie & Georgia also competed on Season 13, where they came third in the auction.
+There `r if (sum(result$rank == 1 & result$n == 1) == 1) "is 1 team" else paste("are", sum(result$rank == 1 & result$n == 1), "teams")` with only one room win that ended up winning the auction. There is also `r result |> filter(rank == 5, n == 5) |> nrow()` team who won five rooms (out of 12), but famously came last in the auction on their season. Interestingly, Ronnie & Georgia also competed on Season 13, where they came third in the auction.

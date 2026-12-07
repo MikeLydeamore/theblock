@@ -16,9 +16,10 @@ knitr::opts_chunk$set(
 # theblock
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/MikeLydeamore/theblock/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MikeLydeamore/theblock/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-`theblock` provides data on Weekly room wins, by team and judge, and auction results for Seasons 5 to 19 of the Australian Reality TV Series "The Block".
+`theblock` provides weekly room scores, by team and judge, and auction results for Seasons 5 to 22 of the Australian reality TV series "The Block". The data are sourced from Wikipedia.
 
 ## Installation
 
@@ -31,14 +32,24 @@ pak::pak("MikeLydeamore/theblock")
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+The package contains two datasets:
 
 ```{r example}
 library(theblock)
 
-# Data on weekly room wins
+# Weekly room scores, by judge and couple
 head(room_results)
 
 # And on auction results
 head(auction_results)
 ```
+## Updating the data
+
+The raw data for each season live in `data-raw/` as CSVs. To add a new season, run (from the package root):
+
+```sh
+Rscript data-raw/get_data.R   # scrapes any seasons without CSVs yet
+Rscript data-raw/load_data.R  # rebuilds the package datasets
+```
+
+and add the new season number to `seasons` in both scripts.

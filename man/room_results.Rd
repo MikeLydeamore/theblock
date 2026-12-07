@@ -7,22 +7,31 @@
 \format{
 \subsection{\code{room_results}}{
 
-A \code{tibble} containing 3236 rows and 6 columns:
+A \code{tibble} containing 3961 rows and 6 columns:
 \describe{
 \item{week}{Week of the show}
 \item{area}{Description of the room type}
 \item{judge}{Which judge gave the score. Includes "Total" as a judge. Note that
 total scores may not be the sum of the individual judge scores, due to penalties or bonus points.}
 \item{couple}{Couple name, separated by underscore}
-\item{score}{Score for the room, out of 10 (except for Total)}
+\item{score}{Score for the room. Individual judges score out of 10 (bonus
+points are only included in the "Total"), except for occasional group
+judges such as "Blockheads" or "Buyers".}
 \item{season}{Show season}
 }
+
+Rows only exist where a score was given: weeks a team wasn't competing, or
+rooms a judge didn't score, are not included.
 }
+}
+\source{
+\url{https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)}
 }
 \usage{
 room_results
 }
 \description{
-Contains individual room results from Seasons 5 to 19 of The Block
+Contains individual room results from Seasons 5 to 22 of The Block, sourced
+from Wikipedia.
 }
 \keyword{datasets}

@@ -7,26 +7,32 @@
 \format{
 \subsection{\code{auction_results}}{
 
-A \code{tibble} containing 71 rows and 11 columns:
+A \code{tibble} containing 86 rows and 11 columns:
 \describe{
-\item{rank}{Auction Rank. 1 indicates winning the auction}
+\item{rank}{Auction rank. 1 indicates winning the auction}
 \item{couple}{Couple name, separated by underscore}
 \item{reserve}{Reserve price of the property}
-\item{auction_result}{Sell price of the property}
+\item{auction_result}{Sell price of the property. \code{NA} if passed in}
 \item{profit}{Amount taken home by team. Includes any penalties}
-\item{total_winnings}{Total winnings - includes prize money}
+\item{total_winnings}{Total winnings, including prize money (Seasons 5 to 17)}
 \item{auction_order}{Order of the auction. 1 is first}
 \item{season}{Show season}
-\item{bought_by}{Some notably buyers have their names included. Most are NA}
+\item{bought_by}{Some notable buyers have their names included. Most are \code{NA}}
 \item{amount_sold_for_after_auction}{Some properties are sold after auction, their price is put here}
-\item{total_profit}{Total amount taken home, includes deductions and prize money. Is often NA as Wikipedia doesn't store it for all seasons.}
+\item{total_profit}{Total amount taken home, including deductions and prize
+money (Seasons 18 onwards). This is the same quantity as \code{total_winnings},
+which Wikipedia labels differently in earlier seasons.}
 }
 }
+}
+\source{
+\url{https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)}
 }
 \usage{
 auction_results
 }
 \description{
-Contains auction results from Seasons 5 to 19 of The Block.
+Contains auction results from Seasons 5 to 22 of The Block, sourced from
+Wikipedia.
 }
 \keyword{datasets}

@@ -4,11 +4,13 @@
 # theblock
 
 <!-- badges: start -->
+
+[![R-CMD-check](https://github.com/MikeLydeamore/theblock/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MikeLydeamore/theblock/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-`theblock` provides data on Weekly room wins, by team and judge, and
-auction results for Seasons 5 to 19 of the Australian Reality TV Series
-“The Block”.
+`theblock` provides weekly room scores, by team and judge, and auction
+results for Seasons 5 to 22 of the Australian reality TV series “The
+Block”. The data are sourced from Wikipedia.
 
 ## Installation
 
@@ -22,35 +24,46 @@ pak::pak("MikeLydeamore/theblock")
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+The package contains two datasets:
 
 ``` r
 library(theblock)
 
-# Data on weekly room wins
+# Weekly room scores, by judge and couple
 head(room_results)
-#>   week       area   judge      couple score season
-#> 1    1 Front Room Shaynna dale_sophie     6      5
-#> 2    1 Front Room Shaynna mike_andrew     5      5
-#> 3    1 Front Room Shaynna   brad_lara     5      5
-#> 4    1 Front Room Shaynna    dan_dani     5      5
-#> 5    1 Front Room    John dale_sophie     5      5
-#> 6    1 Front Room    John mike_andrew     5      5
+#> # A tibble: 6 × 6
+#>    week area       judge   couple      score season
+#>   <dbl> <chr>      <chr>   <chr>       <dbl>  <int>
+#> 1     1 Front Room Shaynna dale_sophie     6      5
+#> 2     1 Front Room Shaynna mike_andrew     5      5
+#> 3     1 Front Room Shaynna brad_lara       5      5
+#> 4     1 Front Room Shaynna dan_dani        5      5
+#> 5     1 Front Room John    dale_sophie     5      5
+#> 6     1 Front Room John    mike_andrew     5      5
 
 # And on auction results
 head(auction_results)
-#>   rank      couple reserve auction_result profit total_winnings auction_order
-#> 1    1   brad_lara 1114000        1620000 506000         606000             1
-#> 2    2    dan_dani  992000        1440000 448000         448000             2
-#> 3    3 mike_andrew  966000        1400001 434001         434001             4
-#> 4    4 dale_sophie  975000        1330000 355000         355000             3
-#> 5    1  phil_amity 1375000        1670000 295000         395000             4
-#> 6    2  josh_jenna 1375000        1650000 275000         275000             1
-#>   season bought_by amount_sold_for_after_auction total_profit
-#> 1      5      <NA>                            NA           NA
-#> 2      5      <NA>                            NA           NA
-#> 3      5      <NA>                            NA           NA
-#> 4      5      <NA>                            NA           NA
-#> 5      6      <NA>                            NA           NA
-#> 6      6      <NA>                            NA           NA
+#> # A tibble: 6 × 11
+#>    rank couple reserve auction_result profit total_winnings auction_order season
+#>   <dbl> <chr>    <dbl>          <dbl>  <dbl>          <dbl>         <dbl>  <int>
+#> 1     1 brad_… 1114000       1620000  5.06e5        606000              1      5
+#> 2     2 dan_d…  992000       1440000  4.48e5        448000              2      5
+#> 3     3 mike_…  966000       1400001. 4.34e5        434001.             4      5
+#> 4     4 dale_…  975000       1330000  3.55e5        355000              3      5
+#> 5     1 phil_… 1375000       1670000  2.95e5        395000              4      6
+#> 6     2 josh_… 1375000       1650000  2.75e5        275000              1      6
+#> # ℹ 3 more variables: bought_by <chr>, amount_sold_for_after_auction <dbl>,
+#> #   total_profit <dbl>
 ```
+
+## Updating the data
+
+The raw data for each season live in `data-raw/` as CSVs. To add a new
+season, run (from the package root):
+
+``` sh
+Rscript data-raw/get_data.R   # scrapes any seasons without CSVs yet
+Rscript data-raw/load_data.R  # rebuilds the package datasets
+```
+
+and add the new season number to `seasons` in both scripts.

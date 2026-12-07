@@ -6,3 +6,7 @@
 ^\.github$
 ^LICENSE\.md$
 ^README\.Rmd$
+^data-raw$
+^\.claude$
+^doc$
+^Meta$
