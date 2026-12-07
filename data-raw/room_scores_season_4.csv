@@ -1,0 +1,25 @@
+"week","area","scores","josh_jenna","polly_waz","katrina_amie","rod_tania"
+1,"1st Bedroom","Design",7.5,4,7,5
+1,"1st Bedroom","Execution",6,5,6,6
+1,"1st Bedroom","Total",13.5,9,13,11
+2,"2nd Bedroom","Design",7,7,5,6
+2,"2nd Bedroom","Execution",7,6,5,7
+2,"2nd Bedroom","Total",14,13,10,13
+3,"Bathroom/Laundry","Design",7,7,7,7
+3,"Bathroom/Laundry","Execution",5,6,6,8
+3,"Bathroom/Laundry","Total",12,13,13,15
+4,"Master Bedroom","Design",8,9,7,7
+4,"Master Bedroom","Execution",8,8,6,7
+4,"Master Bedroom","Total",16,17,13,14
+5,"Ensuite","Design",9,8,8,8
+5,"Ensuite","Execution",8,8,7,7
+5,"Ensuite","Total",17,16,15,15
+6,"Living Room/Hallway","Design",6,6,9,8
+6,"Living Room/Hallway","Execution",6,7,8,8
+6,"Living Room/Hallway","Total",12,13,17,16
+7,"Kitchen/Dining Room","Design",9,7,8,8
+7,"Kitchen/Dining Room","Execution",9,8,9,8
+7,"Kitchen/Dining Room","Total",18,15,17,16
+8,"Exterior","Design",9,9,8,9
+8,"Exterior","Execution",9,8,9,9.5
+8,"Exterior","Total",18,17,17,18.5

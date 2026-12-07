@@ -16,9 +16,10 @@ knitr::opts_chunk$set(
 # theblock
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/MikeLydeamore/theblock/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MikeLydeamore/theblock/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-`theblock` provides data on Weekly room wins, by team and judge, and auction results for Seasons 5 to 19 of the Australian Reality TV Series "The Block".
+`theblock` provides weekly room scores, by team and judge, and auction results for Seasons 4 to 22 of the Australian reality TV series "The Block". The data are sourced from Wikipedia.
 
 ## Installation
 
@@ -31,14 +32,40 @@ pak::pak("MikeLydeamore/theblock")
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+The package contains three datasets, which can be joined by `season` and `couple`:
 
 ```{r example}
 library(theblock)
 
-# Data on weekly room wins
+# Weekly room scores, by judge and couple
 head(room_results)
 
-# And on auction results
+# Auction results
 head(auction_results)
+
+# Teams
+head(teams)
 ```
+
+`room_winners()` finds the winner of each room:
+
+```{r winners}
+head(room_winners())
+```
+## Data source and licence
+
+The data are compiled from the Wikipedia articles for each season of The Block (e.g. [Season 22](https://en.wikipedia.org/wiki/The_Block_season_22)), written by Wikipedia contributors. As they are derived from Wikipedia, the datasets are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): if you share them or data derived from them, credit Wikipedia and share under the same licence. The package code is MIT licensed. See `LICENSE.md`.
+
+Wikipedia can be edited by anyone, so the data may contain errors. If you spot one, please [open an issue](https://github.com/MikeLydeamore/theblock/issues).
+
+## Updating the data
+
+The raw data for each season live in `data-raw/` as CSVs. To add a new season, run (from the package root):
+
+```sh
+Rscript data-raw/get_data.R   # scrapes any seasons without CSVs yet
+Rscript data-raw/get_teams.R  # drafts the new teams for data-raw/teams.csv
+Rscript data-raw/load_data.R  # rebuilds the package datasets
+```
+
+after adding the new season number to `seasons` in each script. `get_teams.R` writes a draft: check the new rows and copy them into `data-raw/teams.csv`. New room descriptions are classified by the rules in `data-raw/room_type.R`.
