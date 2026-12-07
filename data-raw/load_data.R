@@ -8,11 +8,11 @@ library(tidyr)
 source("data-raw/clean_label.R")
 source("data-raw/room_type.R")
 
-seasons <- 5:22
+seasons <- 4:22
 
 # The same team should have the same key in every season they appear in.
 standardise_couple <- function(couple) {
-  recode(couple, dani_dan = "dan_dani")
+  recode(couple, dani_dan = "dan_dani", amie_katrina = "katrina_amie")
 }
 
 as_whole <- function(x) {

@@ -13,7 +13,7 @@ library(dplyr)
 source("data-raw/clean_label.R")
 load("data/room_results.rda")
 
-seasons <- 5:22
+seasons <- 4:22
 
 state_lookup <- c(
   "vic" = "VIC", "victoria" = "VIC", "melbourne" = "VIC", "geelong" = "VIC",

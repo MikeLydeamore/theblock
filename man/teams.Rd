@@ -7,7 +7,7 @@
 \format{
 \subsection{\code{teams}}{
 
-A \code{tibble} containing 87 rows and 6 columns:
+A \code{tibble} containing 91 rows and 6 columns:
 \describe{
 \item{season}{Show season}
 \item{couple}{Couple name, separated by underscore. A team keeps the same
@@ -19,7 +19,7 @@ where Wikipedia doesn't say}
 \item{relationship}{How the team members are related, as described on
 Wikipedia}
 \item{previous_season}{For returning teams, the most recent earlier
-season they competed in (including Seasons 1 to 4, which aren't in this
+season they competed in (including Seasons 1 to 3, which aren't in this
 package). \code{NA} for new teams. Note that Brad & Dale (Season 8) each
 competed in Season 5 with different partners, so are not counted as a
 returning team.}
@@ -35,7 +35,7 @@ Wikipedia contributors, The Block season articles, e.g.
 teams
 }
 \description{
-One row per team per season, for Seasons 5 to 22 of The Block, sourced from
+One row per team per season, for Seasons 4 to 22 of The Block, sourced from
 Wikipedia.
 }
 \keyword{datasets}

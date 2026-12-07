@@ -6,7 +6,7 @@
 \alias{theblock-package}
 \title{theblock: The Block TV Data}
 \description{
-Weekly room scores, by team and judge, and auction results for Seasons 5 to 22 of the Australian reality TV series The Block. Data are sourced from Wikipedia and are licensed under CC BY-SA 4.0; the package code is MIT licensed.
+Weekly room scores, by team and judge, and auction results for Seasons 4 to 22 of the Australian reality TV series The Block. Data are sourced from Wikipedia and are licensed under CC BY-SA 4.0; the package code is MIT licensed.
 }
 \seealso{
 Useful links:

@@ -22,7 +22,7 @@ library(tidyr)
 library(ggbeeswarm)
 ```
 
-There are three datasets provided by this package, covering Seasons 5 to 22:
+There are three datasets provided by this package, covering Seasons 4 to 22:
 
 * `room_results`: the weekly room scores, by judge and couple. This includes all of the changes in scoring that have occurred over many years on The Block, such as contestant voting and substitute judges, so you might notice some big scores. Each room also has a standardised `room_type`, so you can compare, say, kitchens across seasons even though they're described differently each year.
 * `auction_results`: the results of the auctions, including reserve, sale price, profit, and auction rank.

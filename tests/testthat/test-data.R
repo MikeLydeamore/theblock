@@ -1,4 +1,4 @@
-seasons <- 5:22
+seasons <- 4:22
 
 test_that("all datasets cover every season", {
   expect_setequal(unique(room_results$season), seasons)
@@ -93,4 +93,12 @@ test_that("returning teams keep the same couple key", {
   expect_equal(
     teams$previous_season[teams$season == 17 & teams$couple == "ronnie_georgia"], 13L
   )
+})
+
+test_that("Season 4's passed-in houses follow the passed-in convention", {
+  s4 <- auction_results[auction_results$season == 4, ]
+  passed_in <- s4$couple != "polly_waz"
+  expect_true(all(is.na(s4$auction_result[passed_in])))
+  expect_false(anyNA(s4$amount_sold_for_after_auction[passed_in]))
+  expect_true(all(s4$reserve < 1e7))
 })

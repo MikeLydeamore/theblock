@@ -7,10 +7,11 @@
 \format{
 \subsection{\code{auction_results}}{
 
-A \code{tibble} containing 86 rows and 10 columns:
+A \code{tibble} containing 90 rows and 10 columns:
 \describe{
 \item{rank}{Auction rank. 1 indicates winning the auction. Tied teams
-share the higher rank}
+share the higher rank. In Season 4, Polly & Waz won as the only team to sell
+at auction, although two teams made more profit by selling afterwards}
 \item{couple}{Couple name, separated by underscore. Matches \code{couple} in
 \link{room_results} and \link{teams}}
 \item{reserve}{Reserve price of the property}
@@ -34,7 +35,7 @@ Wikipedia contributors, The Block season articles, e.g.
 auction_results
 }
 \description{
-Contains auction results from Seasons 5 to 22 of The Block, sourced from
+Contains auction results from Seasons 4 to 22 of The Block, sourced from
 Wikipedia.
 }
 \keyword{datasets}

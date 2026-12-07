@@ -43,7 +43,9 @@ parse_score <- function(x) {
 # "$1.37m & $500k prize pool" to numbers. Takes the first amount in the cell;
 # anything without a dollar amount ("Passed in", "—N/a") becomes NA.
 convert_money <- function(money_str) {
-  money_str <- tolower(gsub(",", "", money_str))
+  # clean_label() first, so leaked CSS like "$832,000.mw-parser-output ..."
+  # isn't read as "$832,000m"
+  money_str <- tolower(gsub(",", "", clean_label(money_str)))
   pattern <- "\\$[0-9.]+[kmb]?"
   has_amount <- grepl(pattern, money_str)
   amount <- regmatches(money_str, regexpr(pattern, money_str))
@@ -127,5 +129,5 @@ scrape_season <- function(season, overwrite = FALSE) {
   message("Season ", season, ": written")
 }
 
-seasons <- 5:22
+seasons <- 4:22
 for (season in seasons) scrape_season(season)

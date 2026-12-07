@@ -1,13 +1,14 @@
 #' Auction Results from The Block
 #'
-#' Contains auction results from Seasons 5 to 22 of The Block, sourced from
+#' Contains auction results from Seasons 4 to 22 of The Block, sourced from
 #' Wikipedia.
 #'
 #' @format ## `auction_results`
-#' A `tibble` containing 86 rows and 10 columns:
+#' A `tibble` containing 90 rows and 10 columns:
 #' \describe{
 #'  \item{rank}{Auction rank. 1 indicates winning the auction. Tied teams
-#'   share the higher rank}
+#'   share the higher rank. In Season 4, Polly & Waz won as the only team to sell
+#'   at auction, although two teams made more profit by selling afterwards}
 #'  \item{couple}{Couple name, separated by underscore. Matches `couple` in
 #'   [room_results] and [teams]}
 #'  \item{reserve}{Reserve price of the property}
@@ -27,11 +28,11 @@
 
 #' Room Results from The Block
 #'
-#' Contains individual room results from Seasons 5 to 22 of The Block, sourced
+#' Contains individual room results from Seasons 4 to 22 of The Block, sourced
 #' from Wikipedia. Use [room_winners()] to find who won each room.
 #'
 #' @format ## `room_results`
-#' A `tibble` containing 3961 rows and 7 columns:
+#' A `tibble` containing 4057 rows and 7 columns:
 #' \describe{
 #'  \item{season}{Show season}
 #'  \item{week}{Week of the show}
@@ -43,7 +44,10 @@
 #'   scores). Weeks with several rooms are classified by the main one, so
 #'   "Kitchen & Laundry" is a `"kitchen"`.}
 #'  \item{judge}{Which judge gave the score. Includes "Total" as a judge. Note that
-#'   total scores may not be the sum of the individual judge scores, due to penalties or bonus points.}
+#'   total scores may not be the sum of the individual judge scores, due to penalties or bonus points.
+#'   Season 4 was scored differently: each room has a `"Design"` and an
+#'   `"Execution"` score out of 10, rather than a score from each judge, so its
+#'   `"Total"` is out of 20.}
 #'  \item{couple}{Couple name, separated by underscore. Matches `couple` in
 #'   [auction_results] and [teams]}
 #'  \item{score}{Score for the room. Individual judges score out of 10 (bonus
@@ -60,11 +64,11 @@
 
 #' Teams on The Block
 #'
-#' One row per team per season, for Seasons 5 to 22 of The Block, sourced from
+#' One row per team per season, for Seasons 4 to 22 of The Block, sourced from
 #' Wikipedia.
 #'
 #' @format ## `teams`
-#' A `tibble` containing 87 rows and 6 columns:
+#' A `tibble` containing 91 rows and 6 columns:
 #' \describe{
 #'  \item{season}{Show season}
 #'  \item{couple}{Couple name, separated by underscore. A team keeps the same
@@ -76,7 +80,7 @@
 #'  \item{relationship}{How the team members are related, as described on
 #'   Wikipedia}
 #'  \item{previous_season}{For returning teams, the most recent earlier
-#'   season they competed in (including Seasons 1 to 4, which aren't in this
+#'   season they competed in (including Seasons 1 to 3, which aren't in this
 #'   package). `NA` for new teams. Note that Brad & Dale (Season 8) each
 #'   competed in Season 5 with different partners, so are not counted as a
 #'   returning team.}

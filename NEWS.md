@@ -7,7 +7,7 @@
   for returning teams.
 * New `room_winners()` function returns the winner of every room, with a
   choice of how to handle tied scores.
-* `room_results` has a new `room_type` column that groups the 128 different
+* `room_results` has a new `room_type` column that groups the 131 different
   room descriptions into 11 standard types (`"kitchen"`, `"main_bedroom"`,
   `"outdoor"`, ...).
 
@@ -15,6 +15,8 @@
 
 * Added seasons 20 (2024), 21 (2025) and 22 (2026) to `room_results` and
   `auction_results`.
+* Added Season 4. It was scored on "Design" and "Execution" rather than by
+  individual judges; these appear in the `judge` column.
 * Cleaned up scraping artefacts in `room_results`: judge names and room
   descriptions no longer contain Wikipedia footnote markers or leaked CSS
   (e.g. `"John.mw-parser-output .citation{...}[c]"` is now `"John"`).

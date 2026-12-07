@@ -7,7 +7,7 @@
 \format{
 \subsection{\code{room_results}}{
 
-A \code{tibble} containing 3961 rows and 7 columns:
+A \code{tibble} containing 4057 rows and 7 columns:
 \describe{
 \item{season}{Show season}
 \item{week}{Week of the show}
@@ -19,7 +19,10 @@ A \code{tibble} containing 3961 rows and 7 columns:
 scores). Weeks with several rooms are classified by the main one, so
 "Kitchen & Laundry" is a \code{"kitchen"}.}
 \item{judge}{Which judge gave the score. Includes "Total" as a judge. Note that
-total scores may not be the sum of the individual judge scores, due to penalties or bonus points.}
+total scores may not be the sum of the individual judge scores, due to penalties or bonus points.
+Season 4 was scored differently: each room has a \code{"Design"} and an
+\code{"Execution"} score out of 10, rather than a score from each judge, so its
+\code{"Total"} is out of 20.}
 \item{couple}{Couple name, separated by underscore. Matches \code{couple} in
 \link{auction_results} and \link{teams}}
 \item{score}{Score for the room. Individual judges score out of 10 (bonus
@@ -40,7 +43,7 @@ Wikipedia contributors, The Block season articles, e.g.
 room_results
 }
 \description{
-Contains individual room results from Seasons 5 to 22 of The Block, sourced
+Contains individual room results from Seasons 4 to 22 of The Block, sourced
 from Wikipedia. Use \code{\link[=room_winners]{room_winners()}} to find who won each room.
 }
 \keyword{datasets}
