@@ -32,7 +32,7 @@ pak::pak("MikeLydeamore/theblock")
 
 ## Example
 
-The package contains two datasets:
+The package contains three datasets, which can be joined by `season` and `couple`:
 
 ```{r example}
 library(theblock)
@@ -40,8 +40,17 @@ library(theblock)
 # Weekly room scores, by judge and couple
 head(room_results)
 
-# And on auction results
+# Auction results
 head(auction_results)
+
+# Teams
+head(teams)
+```
+
+`room_winners()` finds the winner of each room:
+
+```{r winners}
+head(room_winners())
 ```
 ## Updating the data
 
@@ -49,7 +58,8 @@ The raw data for each season live in `data-raw/` as CSVs. To add a new season, r
 
 ```sh
 Rscript data-raw/get_data.R   # scrapes any seasons without CSVs yet
+Rscript data-raw/get_teams.R  # drafts the new teams for data-raw/teams.csv
 Rscript data-raw/load_data.R  # rebuilds the package datasets
 ```
 
-and add the new season number to `seasons` in both scripts.
+after adding the new season number to `seasons` in each script. `get_teams.R` writes a draft: check the new rows and copy them into `data-raw/teams.csv`. New room descriptions are classified by the rules in `data-raw/room_type.R`.

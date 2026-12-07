@@ -6,8 +6,10 @@
 #' @format ## `auction_results`
 #' A `tibble` containing 86 rows and 10 columns:
 #' \describe{
-#'  \item{rank}{Auction rank. 1 indicates winning the auction}
-#'  \item{couple}{Couple name, separated by underscore}
+#'  \item{rank}{Auction rank. 1 indicates winning the auction. Tied teams
+#'   share the higher rank}
+#'  \item{couple}{Couple name, separated by underscore. Matches `couple` in
+#'   [room_results] and [teams]}
 #'  \item{reserve}{Reserve price of the property}
 #'  \item{auction_result}{Sell price of the property. `NA` if passed in}
 #'  \item{amount_sold_for_after_auction}{Some properties are sold after auction, their price is put here}
@@ -24,23 +26,56 @@
 #' Room Results from The Block
 #'
 #' Contains individual room results from Seasons 5 to 22 of The Block, sourced
-#' from Wikipedia.
+#' from Wikipedia. Use [room_winners()] to find who won each room.
 #'
 #' @format ## `room_results`
-#' A `tibble` containing 3961 rows and 6 columns:
+#' A `tibble` containing 3961 rows and 7 columns:
 #' \describe{
+#'  \item{season}{Show season}
 #'  \item{week}{Week of the show}
-#'  \item{area}{Description of the room type}
+#'  \item{area}{Description of the room(s), as given on Wikipedia}
+#'  \item{room_type}{Standardised room type: one of `"kitchen"`,
+#'   `"living_dining"`, `"main_bedroom"`, `"guest_bedroom"`, `"kids_bedroom"`,
+#'   `"ensuite"`, `"bathroom"`, `"rumpus_study"`, `"outdoor"`,
+#'   `"laundry_hallway"` or `"other"` (challenge rooms and whole-house
+#'   scores). Weeks with several rooms are classified by the main one, so
+#'   "Kitchen & Laundry" is a `"kitchen"`.}
 #'  \item{judge}{Which judge gave the score. Includes "Total" as a judge. Note that
 #'   total scores may not be the sum of the individual judge scores, due to penalties or bonus points.}
-#'  \item{couple}{Couple name, separated by underscore}
+#'  \item{couple}{Couple name, separated by underscore. Matches `couple` in
+#'   [auction_results] and [teams]}
 #'  \item{score}{Score for the room. Individual judges score out of 10 (bonus
 #'   points are only included in the "Total"), except for occasional group
 #'   judges such as "Blockheads" or "Buyers".}
-#'  \item{season}{Show season}
 #' }
 #'
 #' Rows only exist where a score was given: weeks a team wasn't competing, or
 #' rooms a judge didn't score, are not included.
 #' @source <https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)>
 "room_results"
+
+#' Teams on The Block
+#'
+#' One row per team per season, for Seasons 5 to 22 of The Block, sourced from
+#' Wikipedia.
+#'
+#' @format ## `teams`
+#' A `tibble` containing 87 rows and 6 columns:
+#' \describe{
+#'  \item{season}{Show season}
+#'  \item{couple}{Couple name, separated by underscore. A team keeps the same
+#'   `couple` in every season they appear in. Matches `couple` in
+#'   [room_results] and [auction_results]}
+#'  \item{team}{Display name, e.g. "Steph & Gian"}
+#'  \item{state}{The team's home state, abbreviated (e.g. `"VIC"`). `NA`
+#'   where Wikipedia doesn't say}
+#'  \item{relationship}{How the team members are related, as described on
+#'   Wikipedia}
+#'  \item{previous_season}{For returning teams, the most recent earlier
+#'   season they competed in (including Seasons 1 to 4, which aren't in this
+#'   package). `NA` for new teams. Note that Brad & Dale (Season 8) each
+#'   competed in Season 5 with different partners, so are not counted as a
+#'   returning team.}
+#' }
+#' @source <https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)>
+"teams"

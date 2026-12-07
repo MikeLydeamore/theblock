@@ -6,6 +6,7 @@ clean_label <- function(x) {
   x <- sub("\\.mw-parser-output.*$", "", x)
   x <- gsub("\\[[^]]*\\]", "", x)
   x <- gsub("\\^\\d+$", "", x)
+  x <- sub("([a-z])\\d+$", "\\1", x)  # "Re-do Room1" -> "Re-do Room"
   x <- gsub("\\s+", " ", x)
   trimws(x)
 }

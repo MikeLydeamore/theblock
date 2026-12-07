@@ -1,8 +1,9 @@
 seasons <- 5:22
 
-test_that("both datasets cover every season", {
+test_that("all datasets cover every season", {
   expect_setequal(unique(room_results$season), seasons)
   expect_setequal(unique(auction_results$season), seasons)
+  expect_setequal(unique(teams$season), seasons)
 })
 
 test_that("text columns contain no scraping artefacts", {
@@ -43,10 +44,53 @@ test_that("every room has a Total score", {
 test_that("datasets are plain tibbles", {
   expect_s3_class(room_results, "tbl_df")
   expect_s3_class(auction_results, "tbl_df")
+  expect_s3_class(teams, "tbl_df")
   expect_null(attr(auction_results, "spec"))
 })
 
 test_that("every auction result has a total profit of at least its profit", {
   expect_false(anyNA(auction_results$total_profit))
   expect_true(all(auction_results$total_profit >= auction_results$profit))
+})
+
+test_that("whole-number columns are integers", {
+  expect_type(room_results$season, "integer")
+  expect_type(room_results$week, "integer")
+  expect_type(auction_results$rank, "integer")
+  expect_type(auction_results$auction_order, "integer")
+})
+
+test_that("every room has a known room type", {
+  types <- c("kitchen", "living_dining", "main_bedroom", "guest_bedroom",
+             "kids_bedroom", "ensuite", "bathroom", "rumpus_study", "outdoor",
+             "laundry_hallway", "other")
+  expect_true(all(room_results$room_type %in% types))
+  expect_true(all(room_results$room_type[grepl("Kitchen", room_results$area)] == "kitchen"))
+  expect_true(all(room_results$room_type[room_results$area == "Upstairs"] == "other"))
+})
+
+test_that("teams has exactly one row per team in each season", {
+  room_teams <- unique(room_results[c("season", "couple")])
+  expect_equal(nrow(teams), nrow(room_teams))
+  expect_setequal(paste(teams$season, teams$couple),
+                  paste(room_teams$season, room_teams$couple))
+})
+
+test_that("teams columns are well formed", {
+  expect_false(anyNA(teams$team))
+  expect_true(all(grepl(" & ", teams$team)))
+  states <- c("VIC", "NSW", "QLD", "WA", "SA", "TAS", "ACT", "NT")
+  state_parts <- unlist(strsplit(stats::na.omit(teams$state), " & "))
+  expect_true(all(state_parts %in% states))
+  returning <- !is.na(teams$previous_season)
+  expect_true(all(teams$previous_season[returning] < teams$season[returning]))
+})
+
+test_that("returning teams keep the same couple key", {
+  expect_equal(
+    teams$previous_season[teams$season == 6 & teams$couple == "dan_dani"], 5L
+  )
+  expect_equal(
+    teams$previous_season[teams$season == 17 & teams$couple == "ronnie_georgia"], 13L
+  )
 })

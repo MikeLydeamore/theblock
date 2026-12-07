@@ -7,17 +7,24 @@
 \format{
 \subsection{\code{room_results}}{
 
-A \code{tibble} containing 3961 rows and 6 columns:
+A \code{tibble} containing 3961 rows and 7 columns:
 \describe{
+\item{season}{Show season}
 \item{week}{Week of the show}
-\item{area}{Description of the room type}
+\item{area}{Description of the room(s), as given on Wikipedia}
+\item{room_type}{Standardised room type: one of \code{"kitchen"},
+\code{"living_dining"}, \code{"main_bedroom"}, \code{"guest_bedroom"}, \code{"kids_bedroom"},
+\code{"ensuite"}, \code{"bathroom"}, \code{"rumpus_study"}, \code{"outdoor"},
+\code{"laundry_hallway"} or \code{"other"} (challenge rooms and whole-house
+scores). Weeks with several rooms are classified by the main one, so
+"Kitchen & Laundry" is a \code{"kitchen"}.}
 \item{judge}{Which judge gave the score. Includes "Total" as a judge. Note that
 total scores may not be the sum of the individual judge scores, due to penalties or bonus points.}
-\item{couple}{Couple name, separated by underscore}
+\item{couple}{Couple name, separated by underscore. Matches \code{couple} in
+\link{auction_results} and \link{teams}}
 \item{score}{Score for the room. Individual judges score out of 10 (bonus
 points are only included in the "Total"), except for occasional group
 judges such as "Blockheads" or "Buyers".}
-\item{season}{Show season}
 }
 
 Rows only exist where a score was given: weeks a team wasn't competing, or
@@ -32,6 +39,6 @@ room_results
 }
 \description{
 Contains individual room results from Seasons 5 to 22 of The Block, sourced
-from Wikipedia.
+from Wikipedia. Use \code{\link[=room_winners]{room_winners()}} to find who won each room.
 }
 \keyword{datasets}

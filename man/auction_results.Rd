@@ -9,8 +9,10 @@
 
 A \code{tibble} containing 86 rows and 10 columns:
 \describe{
-\item{rank}{Auction rank. 1 indicates winning the auction}
-\item{couple}{Couple name, separated by underscore}
+\item{rank}{Auction rank. 1 indicates winning the auction. Tied teams
+share the higher rank}
+\item{couple}{Couple name, separated by underscore. Matches \code{couple} in
+\link{room_results} and \link{teams}}
 \item{reserve}{Reserve price of the property}
 \item{auction_result}{Sell price of the property. \code{NA} if passed in}
 \item{amount_sold_for_after_auction}{Some properties are sold after auction, their price is put here}

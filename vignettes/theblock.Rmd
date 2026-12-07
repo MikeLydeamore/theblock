@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
+```{r setup, message = FALSE}
 library(theblock)
 library(ggplot2)
 library(dplyr)
@@ -22,50 +22,112 @@ library(tidyr)
 library(ggbeeswarm)
 ```
 
-There are two datasets provided by this package:
+There are three datasets provided by this package, covering Seasons 5 to 22:
 
-* `room_results`: contains the weekly room scores, by judge and couple. Note that this includes all of the changes in scoring that have occurred over many years on the block, such as contestant voting and substitute judges. You might notice some big scores - it's almost certainly to do with this
-* `auction_results`: contains the results of the auctions, including reserve, sale price, total profit, and auction rank.
+* `room_results`: the weekly room scores, by judge and couple. This includes all of the changes in scoring that have occurred over many years on The Block, such as contestant voting and substitute judges, so you might notice some big scores. Each room also has a standardised `room_type`, so you can compare, say, kitchens across seasons even though they're described differently each year.
+* `auction_results`: the results of the auctions, including reserve, sale price, profit, and auction rank.
+* `teams`: one row per team per season, with a display name, home state, relationship, and the previous season they competed in if they're a returning team.
 
-We can get the number of room wins by looking in the `room_results` dataset as follows:
+All three can be joined by `season` and `couple`.
 
-```{r}
-room_wins <- room_results |>
-  filter(judge == "Total") |>
-  group_by(season, week, area) |>
-  reframe(winning_score = max(score), winning_team = couple[score == winning_score]) |>
-  group_by(season) |>
-  count(winning_team)
+## Do room wins lead to auction success?
 
-room_wins
-```
-
-We can then plot the number of room wins against the auction results (by rank). Note that we don't want to compare total dollars won, as over the seasons (generally) profits have increased, properties have gotten bigger, and general real estate prices have grown in Australia. 
+`room_winners()` finds the winner of every room reveal. By default, if teams tie for the top score they all get the win.
 
 ```{r}
-auction_results |>
-  select(season, rank, couple) |>
-  full_join(room_wins, by = c("season"="season", "couple"="winning_team")) |>
-  replace_na(list(n = 0)) |>
-  ggplot(aes(x=rank, y = n)) +
-  geom_beeswarm() +
-  labs(x = "Auction profit rank", y = "Number of room wins")
-```
+room_wins <- room_winners() |>
+  count(season, couple, name = "room_wins")
 
-In this plot, we are looking for a top-left to bottom-right trend. This would indicate that teams with a lot of room wins (high on the y-axis) make the most money (left on the x-axis). There certainly is a cluster of points in the top-right, but the overall trend is hard to spot.
-
-We can do a formal statistical test of the relationship between auction rank and room wins as follows:
-
-```{r}
 result <- auction_results |>
-  select(season, rank, couple) |>
-  full_join(room_wins, by = c("season"="season", "couple"="winning_team")) |>
-  replace_na(list(n = 0))
+  select(season, couple, rank) |>
+  left_join(room_wins, by = c("season", "couple")) |>
+  replace_na(list(room_wins = 0L)) |>
+  left_join(select(teams, season, couple, team), by = c("season", "couple"))
 
-test <- cor.test(result$rank, result$n)
-test
+result
 ```
 
-The correlation is `r round(test$estimate, 2)`, with a p-value of `r signif(test$p.value, 2)`. The negative correlation means teams with more room wins tend to finish higher (a lower rank number) at auction, although the relationship is weak. This finding has changed as seasons have been added: with only Seasons 5 to 19 the correlation was not statistically significant, but with Seasons 5 to 22 it is (at the 5% level).
+We can plot the number of room wins against the auction results (by rank). We compare ranks rather than dollars, as over the seasons profits have generally increased, properties have gotten bigger, and real estate prices have grown in Australia.
 
-There `r if (sum(result$rank == 1 & result$n == 1) == 1) "is 1 team" else paste("are", sum(result$rank == 1 & result$n == 1), "teams")` with only one room win that ended up winning the auction. There is also `r result |> filter(rank == 5, n == 5) |> nrow()` team who won five rooms (out of 12), but famously came last in the auction on their season. Interestingly, Ronnie & Georgia also competed on Season 13, where they came third in the auction.
+```{r, fig.width = 6, fig.height = 4}
+result |>
+  ggplot(aes(x = rank, y = room_wins)) +
+  geom_beeswarm() +
+  labs(x = "Auction rank (1 = most profit)", y = "Number of room wins")
+```
+
+If room wins lead to auction success, we'd see teams with a lot of room wins (high on the y-axis) on the left (a better auction rank). There is a hint of that, but it's noisy: some teams won the auction with only one or two rooms, and some prolific room winners finished near the bottom.
+
+### Correlation
+
+Both variables are counts or ranks, so Spearman's rank correlation is a natural measure:
+
+```{r}
+spearman <- cor.test(result$rank, result$room_wins, method = "spearman", exact = FALSE)
+spearman
+```
+
+The correlation is `r round(spearman$estimate, 2)` (p = `r signif(spearman$p.value, 2)`). It's negative, so teams with more room wins tend to finish higher (a lower rank number) at auction, but the relationship is weak. This has changed as seasons have been added: with only Seasons 5 to 19 the correlation wasn't statistically significant.
+
+### Comparing teams within a season
+
+Pooling every season together ignores that teams only compete against the others in their own season. A linear model with a term for each season compares teams within a season:
+
+```{r}
+model <- lm(rank ~ room_wins + factor(season), data = result)
+coef(summary(model))["room_wins", ]
+```
+
+Each extra room win is associated with an auction rank `r round(-coef(model)[["room_wins"]], 2)` places better (p = `r signif(coef(summary(model))["room_wins", "Pr(>|t|)"], 2)`), after accounting for season. Ranks aren't really continuous, so treat this as a rough summary rather than a precise estimate.
+
+A simpler way to look at it: in each season, did the team with the most room wins also win the auction?
+
+```{r}
+top_room_winners <- result |>
+  group_by(season) |>
+  mutate(n_teams = n()) |>
+  filter(room_wins == max(room_wins)) |>
+  summarise(
+    n_top = n(),
+    n_teams = first(n_teams),
+    won_auction = any(rank == 1)
+  )
+
+top_room_winners
+```
+
+The top room winner (or one of them, when tied) won the auction in `r sum(top_room_winners$won_auction)` of `r nrow(top_room_winners)` seasons. If room wins had nothing to do with the auction, we'd expect about `r round(sum(top_room_winners$n_top / top_room_winners$n_teams), 1)`.
+
+## Notable teams
+
+```{r}
+most_wins <- result |> filter(room_wins == max(room_wins))
+most_wins
+```
+
+The most rooms won in a single season is `r max(result$room_wins)`, by `r knitr::combine_words(paste0(most_wins$team, " (Season ", most_wins$season, ", auction rank ", most_wins$rank, ")"))`.
+
+Some teams have competed more than once:
+
+```{r}
+returning <- teams |>
+  filter(!is.na(previous_season)) |>
+  left_join(result, by = c("season", "couple", "team")) |>
+  select(team, season, previous_season, room_wins, rank)
+
+returning
+```
+
+Ronnie & Georgia, for example, had auction rank `r result$rank[result$season == 13 & result$couple == "ronnie_georgia"]` on Season 13. They returned for Season 17, where they won `r result$room_wins[result$season == 17 & result$couple == "ronnie_georgia"]` rooms but had auction rank `r result$rank[result$season == 17 & result$couple == "ronnie_georgia"]`, last of their season.
+
+## Room types
+
+`room_type` makes it possible to compare the same kind of room across seasons. For example, the average individual judge's score for each room type:
+
+```{r}
+room_results |>
+  filter(judge != "Total", room_type != "other", score <= 10) |>
+  group_by(room_type) |>
+  summarise(mean_score = mean(score), rooms = n_distinct(paste(season, week))) |>
+  arrange(desc(mean_score))
+```
