@@ -25,6 +25,13 @@ auction_results <- lapply(seasons, function(season) {
   result
 }) |>
   bind_rows() |>
+  # Wikipedia calls total take-home (profit plus prize money) "Total Winnings"
+  # up to Season 17 and "Total Profit" from Season 18.
+  mutate(total_profit = coalesce(total_profit, total_winnings)) |>
+  select(
+    rank, couple, reserve, auction_result, amount_sold_for_after_auction,
+    profit, total_profit, auction_order, season, bought_by
+  ) |>
   as.data.frame() |>
   as_tibble()
 

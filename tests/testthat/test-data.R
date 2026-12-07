@@ -45,3 +45,8 @@ test_that("datasets are plain tibbles", {
   expect_s3_class(auction_results, "tbl_df")
   expect_null(attr(auction_results, "spec"))
 })
+
+test_that("every auction result has a total profit of at least its profit", {
+  expect_false(anyNA(auction_results$total_profit))
+  expect_true(all(auction_results$total_profit >= auction_results$profit))
+})

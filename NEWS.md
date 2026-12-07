@@ -7,6 +7,10 @@
   (e.g. `"John.mw-parser-output .citation{...}[c]"` is now `"John"`).
 * `room_results` no longer contains rows with a missing score (rooms a judge
   didn't score, or weeks a team wasn't competing).
+* `auction_results$total_winnings` (Seasons 5 to 17) has been merged into
+  `total_profit`, which is now complete for every season. These were the same
+  quantity under different Wikipedia column names. **Breaking change:** code
+  using `total_winnings` should use `total_profit` instead.
 * `auction_results` is now a plain tibble, without leftover readr attributes.
 * The scraper in `data-raw/get_data.R` handles current Wikipedia formatting
   (`8+1⁄2` half points, bonus points, footnotes inside money values) and no
